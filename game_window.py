@@ -169,7 +169,6 @@ class GameWindow(QMainWindow):
         self.game_logic.card_mismatched.connect(self._on_card_mismatched)
         self.game_logic.step_count_changed.connect(self._on_steps_changed)
         self.game_logic.error_count_changed.connect(self._on_errors_changed)
-        self.game_logic.time_penalty.connect(self._on_time_penalty)
         self.game_logic.interference_triggered.connect(self._trigger_interference_effect)
         self.game_logic.shuffle_triggered.connect(self._on_cards_shuffled)
 
@@ -254,17 +253,6 @@ class GameWindow(QMainWindow):
 
     def _on_errors_changed(self, errors: int):
         self.status_bar.update_errors(errors)
-
-    def _on_time_penalty(self, seconds: int):
-        self.game_timer.add_penalty(seconds)
-        
-        msg = QMessageBox(self)
-        msg.setWindowTitle("时间惩罚")
-        msg.setText(f"⚠️ 连续失误！扣除 {seconds} 秒时间")
-        msg.setIcon(QMessageBox.Icon.Warning)
-        msg.setStandardButtons(QMessageBox.StandardButton.Ok)
-        QTimer.singleShot(1500, msg.accept)
-        msg.exec()
 
     def _check_time_warning(self, remaining: int):
         time_limit = DIFFICULTY_CONFIG[self.difficulty]["time_limit"]

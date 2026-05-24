@@ -12,7 +12,6 @@ class GameLogic(QObject):
     card_mismatched = pyqtSignal(int, int)
     step_count_changed = pyqtSignal(int)
     error_count_changed = pyqtSignal(int)
-    time_penalty = pyqtSignal(int)
     interference_triggered = pyqtSignal()
     shuffle_triggered = pyqtSignal()
 
@@ -139,9 +138,6 @@ class GameLogic(QObject):
             self.error_count += 1
             self.consecutive_errors += 1
             self.error_count_changed.emit(self.error_count)
-            
-            penalty = self.config["penalty_base"] * self.consecutive_errors
-            self.time_penalty.emit(penalty)
             
             self.card_mismatched.emit(card1_id, card2_id)
         
