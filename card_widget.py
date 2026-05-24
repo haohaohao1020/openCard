@@ -146,6 +146,10 @@ class CardWidget(QFrame):
     def set_matched(self, matched: bool):
         self.is_matched = matched
         if matched:
+            self.is_flipped = True
+            self.is_locked = True
+            self._rotation = 180
+            self.update()
             self.glow_anim.setStartValue(0)
             self.glow_anim.setEndValue(1)
             self.glow_anim.setDuration(500)

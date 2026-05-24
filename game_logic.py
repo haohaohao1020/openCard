@@ -125,6 +125,8 @@ class GameLogic(QObject):
         if card1["pair_id"] == card2["pair_id"]:
             card1["is_matched"] = True
             card2["is_matched"] = True
+            card1["is_flipped"] = True
+            card2["is_flipped"] = True
             self.matched_pairs += 1
             self.consecutive_errors = 0
             self.card_matched.emit(card1_id, card2_id)
