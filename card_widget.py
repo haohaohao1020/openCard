@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QWidget, QFrame, QLabel, QGraphicsRotation, QGraphicsOpacityEffect
-from PyQt6.QtCore import Qt, QPropertyAnimation, QEasingCurve, pyqtSignal, QPointF
+from PyQt6.QtCore import Qt, QPropertyAnimation, QEasingCurve, pyqtSignal, QPointF, QRectF, pyqtProperty
 from PyQt6.QtGui import QPainter, QColor, QFont, QBrush, QPen, QPainterPath
 from config import CARD_SIZE, CARD_BACK_COLOR, CARD_BORDER_COLOR
 
@@ -39,7 +39,7 @@ class CardWidget(QFrame):
         self.glow_anim = QPropertyAnimation(self, b"glow_opacity")
         self.glow_anim.setDuration(500)
 
-    @property
+    @pyqtProperty(int)
     def rotation(self):
         return self._rotation
 
@@ -48,7 +48,7 @@ class CardWidget(QFrame):
         self._rotation = value
         self.update()
 
-    @property
+    @pyqtProperty(float)
     def opacity(self):
         return self._opacity
 
@@ -57,7 +57,7 @@ class CardWidget(QFrame):
         self._opacity = value
         self.update()
 
-    @property
+    @pyqtProperty(float)
     def glow_opacity(self):
         return self._glow_opacity
 
@@ -70,9 +70,9 @@ class CardWidget(QFrame):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-        rect = self.rect().adjusted(2, 2, -2, -2)
+        rect = QRectF(self.rect().adjusted(2, 2, -2, -2))
         path = QPainterPath()
-        path.addRoundedRect(rect, 8, 8)
+        path.addRoundedRect(rect, 8.0, 8.0)
 
         painter.setClipPath(path)
         painter.setOpacity(self._opacity)
@@ -86,7 +86,7 @@ class CardWidget(QFrame):
             painter.setOpacity(self._glow_opacity * 0.5)
             pen = QPen(QColor("#FFD700"), 3)
             painter.setPen(pen)
-            painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 8, 8)
+            painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 8.0, 8.0)
 
         painter.end()
 
@@ -94,7 +94,7 @@ class CardWidget(QFrame):
         painter.fillRect(rect, QColor(CARD_BACK_COLOR))
         
         painter.setPen(QPen(QColor(CARD_BORDER_COLOR), 2))
-        painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6, 6)
+        painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6.0, 6.0)
 
         center_x = rect.center().x()
         center_y = rect.center().y()
@@ -110,7 +110,7 @@ class CardWidget(QFrame):
         painter.fillRect(rect, QColor(self.color))
         
         painter.setPen(QPen(QColor(CARD_BORDER_COLOR), 2))
-        painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6, 6)
+        painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6.0, 6.0)
 
         font = QFont("Segoe UI Emoji", 28, QFont.Weight.Bold)
         painter.setFont(font)

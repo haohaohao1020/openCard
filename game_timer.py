@@ -1,4 +1,4 @@
-from PyQt6.QtCore import QObject, QTimer, pyqtSignal, pyqtProperty
+from PyQt6.QtCore import QObject, QTimer, pyqtSignal
 
 
 class GameTimer(QObject):
@@ -18,11 +18,11 @@ class GameTimer(QObject):
         self.timer.setInterval(1000)
         self.timer.timeout.connect(self._on_tick)
 
-    @pyqtProperty(int)
+    @property
     def elapsed_time(self) -> int:
         return self._elapsed_time
 
-    @pyqtProperty(int)
+    @property
     def remaining_time(self) -> int:
         return self._remaining_time
 
