@@ -1,9 +1,9 @@
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout,
-    QLabel, QPushButton, QFrame, QMessageBox, QGraphicsDropShadowEffect
+    QLabel, QPushButton, QFrame, QMessageBox
 )
-from PyQt6.QtCore import Qt, QTimer, QPropertyAnimation, QEasingCurve, QPoint
-from PyQt6.QtGui import QFont, QColor, QIcon
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtGui import QFont, QColor
 from typing import Dict
 
 from config import DifficultyLevel, DIFFICULTY_CONFIG, CARD_SIZE, CARD_SPACING

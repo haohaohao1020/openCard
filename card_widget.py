@@ -1,6 +1,6 @@
-from PyQt6.QtWidgets import QWidget, QFrame, QLabel, QGraphicsRotation, QGraphicsOpacityEffect
-from PyQt6.QtCore import Qt, QPropertyAnimation, QEasingCurve, pyqtSignal, QPointF, QRectF, pyqtProperty
-from PyQt6.QtGui import QPainter, QColor, QFont, QBrush, QPen, QPainterPath
+from PyQt6.QtWidgets import QFrame
+from PyQt6.QtCore import Qt, QPropertyAnimation, QEasingCurve, pyqtSignal, QRectF, pyqtProperty, QPoint
+from PyQt6.QtGui import QPainter, QColor, QFont, QPen, QPainterPath
 from config import CARD_SIZE, CARD_BACK_COLOR, CARD_BORDER_COLOR
 
 
@@ -158,9 +158,9 @@ class CardWidget(QFrame):
         shake_anim = QPropertyAnimation(self, b"pos")
         shake_anim.setDuration(300)
         shake_anim.setKeyValueAt(0, original_pos)
-        shake_anim.setKeyValueAt(0.25, original_pos + QPointF(-5, 0))
-        shake_anim.setKeyValueAt(0.5, original_pos + QPointF(5, 0))
-        shake_anim.setKeyValueAt(0.75, original_pos + QPointF(-5, 0))
+        shake_anim.setKeyValueAt(0.25, original_pos + QPoint(-5, 0))
+        shake_anim.setKeyValueAt(0.5, original_pos + QPoint(5, 0))
+        shake_anim.setKeyValueAt(0.75, original_pos + QPoint(-5, 0))
         shake_anim.setKeyValueAt(1, original_pos)
         shake_anim.start()
 
